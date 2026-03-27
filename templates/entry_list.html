@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for entry in entries %}
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <p class="card-text">@{{ entry.author.username }}</p>
+                <h5 class="card-title">{{ entry.title }}</h5>
+                <p class="card-text">{{ entry.content }}</p>
+                <a href="{% url 'entry-update' entry.pk %}" class="btn btn-success">Update</a>
+                <a href="{% url 'entry-delete' entry.pk %}" class="btn btn-danger">Delete</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <a href="{% url 'entry-create' %}" class="btn btn-secondary">Add New Entries</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

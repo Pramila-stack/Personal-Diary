@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Delete Page</h2>
+<p>Do you want to delete " {{ entry.title }}"?</p>
+<form action="" method="post">
+    {% csrf_token %}
+    <div>
+        <button type="submit" class="btn btn-secondary">Yes,delete</button>
+    </div>
+</form>
+<a href="{% url 'entry-list' %}" class="btn btn-danger">Cancel</a>
+{% endblock content %}
